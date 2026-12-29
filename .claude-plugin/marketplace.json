@@ -1,0 +1,14 @@
+{
+  "name": "customer-success-lead-agent",
+  "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest. Use to get support launch-ready, review reply drafts, report support numbers, score account health or prepare renewals.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "customer-success-lead-agent",
+      "source": "./",
+      "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest. Use to get support launch-ready, review reply drafts, report support numbers, score account health or prepare renewals."
+    }
+  ]
+}
