@@ -1,7 +1,26 @@
 # Worked example (invented)
 
-A 14-person company sells a booking tool to fitness studios. 60 paying accounts. One support agent and one customer
-success manager agent, both reviewed by this skill. Every number below is invented.
+A founder alone sells a booking tool to fitness studios. 60 paying accounts. Every number below is invented.
+
+## Monday, 2 November: who to write to
+
+The founder exports the 8 accounts she is unsure about (`scripts/accounts.csv`) and runs the check:
+
+```text
+$ python3 scripts/health.py scripts/accounts.csv --today 2026-11-02
+WRITE TO THESE, IN THIS ORDER
+  1. STUDIO-C  RED  1 severe ticket open, 1 past the deadline; your contact left; used on 0 of 14 days
+     do: fix or date the ticket first, then note 1. renews in 45 days
+  2. STUDIO-F  RED  2 of 6 setup steps; used on 0 of 14 days
+     do: note 3 for the first open step. renews in 120 days
+  ...
+8 accounts scored: 2 red, 3 amber, 3 green.
+Red accounts pay 180 of 500 a month (36%).
+```
+
+An eye going down the list stops at Studio F, because a setup of 2 out of 6 looks worst. Studio C has all its steps done
+and looks finished. It is the account that pays most, its contact is gone and it renews in 45 days.
+
 
 ## Service numbers, week 22
 
@@ -22,7 +41,7 @@ success manager agent, both reviewed by this skill. Every number below is invent
 | Studio B | half | 3 days | none | yes | amber |
 | Studio C | all | 0 days | one past deadline | left | red |
 
-Studio B: one check-in note on the missing calendar sync step. Studio C: reviewed this week. Recovery note drafted for
+Studio B: note 3 on the missing calendar sync step. Studio C: first the ticket, then the notes. Recovery note drafted for
 the sender with the fix date for the open ticket and an offer to walk the new manager through setup.
 
 ## Renewals in the next 60 days

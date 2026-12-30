@@ -2,6 +2,17 @@
 
 All notable changes to Customer success lead are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/health.py` reads a CSV of accounts and prints who to write to first, the signal that set the colour, the
+  next action, the renewals in 60 days and the share of income in red accounts. Rows it cannot read are listed, never
+  skipped in silence. Tests included.
+- New: `references/ready-notes.md` has one note per cause. The answer bank now holds 13 first-week answers to fill, where it
+  was a list of questions.
+- Changed: a founder who does support alone is the default. An unknown contact is amber (it was red). An account in its
+  first week is never red for setup.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

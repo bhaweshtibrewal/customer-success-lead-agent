@@ -1,5 +1,7 @@
 # Weekly review templates
 
+Alone, the account review below is enough: 20 minutes on a Monday. The digest is for when somebody else builds the product.
+
 ## Feedback digest (to the product team)
 
 1. Group the week's tickets and feedback by problem, in the customers' words.
@@ -15,7 +17,7 @@ FB-012 · 3 accounts (AC-004, AC-009, AC-011) · setup · "it asked me for a hea
 single setup address first" · product answer: pending
 ```
 
-## Account review (to the revenue or customer lead)
+## Account review
 
 ```
 Week of <date>

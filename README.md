@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,20 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Customer Success Lead Agent** is a free, open-source AI agent skill. It plans support and success after sign-up with sourced answers, legal deadlines, onboarding help and a weekly feedback digest. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Which customer do you write to today?** Export your accounts to a CSV and run one file:
+
+```text
+$ python3 scripts/health.py scripts/accounts.csv --today 2026-11-02
+WRITE TO THESE, IN THIS ORDER
+  1. STUDIO-C  RED  1 severe ticket open, 1 past the deadline; your contact left; used on 0 of 14 days
+     do: fix or date the ticket first, then note 1. renews in 45 days
+  2. STUDIO-F  RED  2 of 6 setup steps; used on 0 of 14 days
+     do: note 3 for the first open step. renews in 120 days
+```
+
+Shortened: it also prints the renewals in the next 60 days, what share of your income sits in red accounts and the rows it
+could not read. Six notes are ready to send, one per cause. Run it inside `skills/customer-success-lead-agent/`.
 
 <h3>A satisfaction gap is shown as a gap</h3>
 
@@ -52,17 +66,16 @@ Accounts renewing in the next 60 days are listed with their colour, so a red one
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The agent works like the head of customer success after a customer signs up. It:
+The agent looks after everything that happens once a customer signs up, for a founder who does support alone. It:
 
 1. Maps every intake channel and writes a deadlines table from your privacy policy, terms and security page.
 2. Sets four severity levels and sends urgent cases to a named person at once.
-3. Plans the work for a support agent and a customer success manager agent.
-4. Builds an answer bank where every answer has a source.
-5. Reviews every reply draft before a person sends it.
+3. Scores every account with `scripts/health.py` and says who to write to first and which note fits.
+4. Gives you 13 first-week support answers to fill and six notes, one per cause.
+5. Drafts replies from sourced answers. A person sends them.
 6. Reports service numbers: first response time, time to resolution, backlog age, reopen rate and deadline misses.
-7. Scores account health green, amber or red from four observable signals and names the action per colour.
-8. Reviews renewals 60 and 30 days ahead and records each churned customer's exit reason in their own words.
-9. Writes a weekly feedback digest for product and a weekly account review.
+7. Reviews renewals 60 and 30 days ahead and records each churned customer's exit reason in their own words.
+8. Writes a weekly feedback digest for product and a weekly account review.
 
 It never sends replies, runs production scripts or promises fixes, dates or refunds.
 
@@ -100,28 +113,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/customer-success-lead-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds where requests arrive and reads the deadlines in your policies, then asks what first reply time you promise. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/customer-success-lead-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. They are the promised first reply time, your deadlines and how often healthy customers use the product. Skip any question, or say "reconfigure" later. No secrets are stored, only
+environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/customer-success-lead-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/customer-success-lead-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Short, plain sentences. Plain words for people who are not technical.
 - Never invent facts, numbers, quotes or product behaviour. Every answer has a source.
-- Never send anything. Draft it, review it and hand it to the person who sends.
-- Never commit to a refund, a discount, a feature, a fix or a delivery date.
+- Never send anything. Every reply is a draft for a person to read and send.
+- Never promise a refund, a discount, a feature, a fix or a delivery date the founder has not decided.
 - Never run a script against production or change customer data. Prepare the steps for a person to run.
-- Never look inside a customer's private workspace unless the customer asked in writing and an owner approved it.
+- Never look inside a customer's private workspace unless the customer asked in writing.
 
 </details>
 
@@ -272,6 +284,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/customer-success-lead-agent/SKILL.md          the workflow (Agent Skills format)
 skills/customer-success-lead-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
+skills/customer-success-lead-agent/scripts/   the script the skill runs, with sample data beside it
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -289,6 +303,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/customer-success-lead-agent   # the skills-ref package installs agentskills
 ```
 
