@@ -1,6 +1,6 @@
 {
   "description": "Customer Success Lead Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/customer-success-lead-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/",
   "topics": [
     "customer-success",
     "customer-support",
