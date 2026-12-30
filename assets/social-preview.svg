@@ -121,27 +121,27 @@
 <line x1="1178.7" y1="390.7" x2="1183.0" y2="251.2" stroke="#5CC8FA" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1183.0" y1="251.2" x2="1096.6" y2="247.9" stroke="#5CC8FA" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1183.0" y1="251.2" x2="1178.7" y2="390.7" stroke="#5CC8FA" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1116.6" cy="432.2" r="20" fill="url(#halo)"/>
+<circle cx="1116.6" cy="432.2" r="20" fill="#5CC8FA" fill-opacity=".14"/>
 <circle cx="1116.6" cy="432.2" r="4.2" fill="#5CC8FA"/>
-<circle cx="1116.6" cy="432.2" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".45"/>
-<circle cx="921.5" cy="67.4" r="20" fill="url(#halo)"/>
+<circle cx="1116.6" cy="432.2" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".5"/>
+<circle cx="921.5" cy="67.4" r="20" fill="#5CC8FA" fill-opacity=".14"/>
 <circle cx="921.5" cy="67.4" r="4.2" fill="#5CC8FA"/>
-<circle cx="921.5" cy="67.4" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".45"/>
-<circle cx="687.3" cy="240.1" r="20" fill="url(#halo)"/>
+<circle cx="921.5" cy="67.4" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".5"/>
+<circle cx="687.3" cy="240.1" r="20" fill="#5CC8FA" fill-opacity=".14"/>
 <circle cx="687.3" cy="240.1" r="4.2" fill="#5CC8FA"/>
-<circle cx="687.3" cy="240.1" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".45"/>
-<circle cx="1096.6" cy="247.9" r="20" fill="url(#halo)"/>
+<circle cx="687.3" cy="240.1" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".5"/>
+<circle cx="1096.6" cy="247.9" r="20" fill="#5CC8FA" fill-opacity=".14"/>
 <circle cx="1096.6" cy="247.9" r="4.2" fill="#5CC8FA"/>
-<circle cx="1096.6" cy="247.9" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".45"/>
-<circle cx="873.1" cy="377.7" r="20" fill="url(#halo)"/>
+<circle cx="1096.6" cy="247.9" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".5"/>
+<circle cx="873.1" cy="377.7" r="20" fill="#5CC8FA" fill-opacity=".14"/>
 <circle cx="873.1" cy="377.7" r="4.2" fill="#5CC8FA"/>
-<circle cx="873.1" cy="377.7" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".45"/>
-<circle cx="1178.7" cy="390.7" r="20" fill="url(#halo)"/>
+<circle cx="873.1" cy="377.7" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".5"/>
+<circle cx="1178.7" cy="390.7" r="20" fill="#5CC8FA" fill-opacity=".14"/>
 <circle cx="1178.7" cy="390.7" r="4.2" fill="#5CC8FA"/>
-<circle cx="1178.7" cy="390.7" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".45"/>
-<circle cx="1183.0" cy="251.2" r="20" fill="url(#halo)"/>
+<circle cx="1178.7" cy="390.7" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".5"/>
+<circle cx="1183.0" cy="251.2" r="20" fill="#5CC8FA" fill-opacity=".14"/>
 <circle cx="1183.0" cy="251.2" r="4.2" fill="#5CC8FA"/>
-<circle cx="1183.0" cy="251.2" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".45"/>
+<circle cx="1183.0" cy="251.2" r="9" fill="none" stroke="#5CC8FA" stroke-opacity=".5"/>
 <circle cx="1278.4" cy="59.6" r="0.6" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="785.4" cy="75.7" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="641.5" cy="632.5" r="0.9" fill="#7C776E" fill-opacity=".5"/>
@@ -204,9 +204,9 @@
 <circle cx="452.1" cy="328.3" r="0.6" fill="#7C776E" fill-opacity=".5"/>
 <rect width="1280" height="640" fill="url(#fade)"/>
 </g>
-<rect x="72" y="68" width="368" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="72" y="68" width="494" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="89" cy="83" r="4.5" fill="#5CC8FA"/>
-<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  CUSTOMER SUCCESS</text>
+<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  CUSTOMER SUCCESS</text>
 <text x="69" y="247" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="71" font-weight="700" letter-spacing="-2.1" fill="#F6F3EC">Customer</text>
 <text x="69" y="320" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="71" font-weight="700" letter-spacing="-2.1" fill="#F6F3EC">Success Lead Agent</text>
 <text x="72" y="375" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">Plan support and success after sign-up with sourced</text>
