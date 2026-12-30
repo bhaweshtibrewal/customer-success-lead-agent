@@ -1,7 +1,7 @@
 {
   "name": "customer-success-lead-agent",
   "description": "Use when sign-up opens soon and support must be ready, when you want this week's replies reviewed before they go out, a weekly feedback digest, response deadlines for your queue or a report of support numbers. Also for accounts that created a workspace and never finished setup, a trial review, an account health score, a renewal in the next 60 days or a customer who has left. Reviews the support and success work of others and sets the limits they work to. Not for writing one customer's note (use customer-success-manager-agent) or for answering the customer yourself (use customer-support-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
