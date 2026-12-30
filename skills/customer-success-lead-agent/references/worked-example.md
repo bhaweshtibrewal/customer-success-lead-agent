@@ -11,7 +11,7 @@ success manager agent, both reviewed by this skill. Every number below is invent
 | Time to resolution (median) | 9 h | 14 h |
 | Backlog over 3 days | 2 | 5 |
 | Reopen rate | 3 of 41 | 6 of 38 |
-| Deadline misses | 1 (severity 3, waited on a fix) | 0 |
+| Deadline misses | 1 (high severity, waited on a fix) | 0 |
 | Satisfaction | not measured (no survey yet) | not measured |
 
 ## Health table (extract)
