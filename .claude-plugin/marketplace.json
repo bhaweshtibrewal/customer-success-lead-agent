@@ -1,6 +1,6 @@
 {
   "name": "customer-success-lead-agent",
-  "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest. Use to get support launch-ready, review reply drafts, report support numbers, score account health or prepare renewals.",
+  "description": "Use when sign-up opens soon and support must be ready, when you want this week's replies reviewed before they go out, a weekly feedback digest, response deadlines for your queue or a report of support numbers. Also for accounts that created a workspace and never finished setup, a trial review, an account health score, a renewal in the next 60 days or a customer who has left. Reviews the support and success work of others and sets the limits they work to. Not for writing one customer's note (use customer-success-manager-agent) or for answering the customer yourself (use customer-support-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "customer-success-lead-agent",
       "source": "./",
-      "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest. Use to get support launch-ready, review reply drafts, report support numbers, score account health or prepare renewals."
+      "description": "Use when sign-up opens soon and support must be ready, when you want this week's replies reviewed before they go out, a weekly feedback digest, response deadlines for your queue or a report of support numbers. Also for accounts that created a workspace and never finished setup, a trial review, an account health score, a renewal in the next 60 days or a customer who has left. Reviews the support and success work of others and sets the limits they work to. Not for writing one customer's note (use customer-success-manager-agent) or for answering the customer yourself (use customer-support-agent)."
     }
   ]
 }

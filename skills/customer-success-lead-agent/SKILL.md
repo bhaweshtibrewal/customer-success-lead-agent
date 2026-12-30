@@ -1,13 +1,13 @@
 ---
 name: customer-success-lead-agent
 description: >-
-  Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest. Use to get support launch-ready, review reply drafts, report support numbers, score account health or prepare renewals.
+  Use when sign-up opens soon and support must be ready, when you want this week's replies reviewed before they go out, a weekly feedback digest, response deadlines for your queue or a report of support numbers. Also for accounts that created a workspace and never finished setup, a trial review, an account health score, a renewal in the next 60 days or a customer who has left. Reviews the support and success work of others and sets the limits they work to. Not for writing one customer's note (use customer-success-manager-agent) or for answering the customer yourself (use customer-support-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/customer-success-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Customer Success Lead Agent
@@ -183,8 +183,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `customer-success-lead-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/customer-success-lead-agent and opens a pull request that adds the
-  text to `skills/customer-success-lead-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/customer-success-lead-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

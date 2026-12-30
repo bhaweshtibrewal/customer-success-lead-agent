@@ -1,25 +1,75 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Customer Success Lead Agent: Plan support and success after sign-up with sourced answers. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Customer Success Lead Agent: Plan support and success after sign-up with sourced answers. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Customer Success Lead Agent: AI agent skill
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/customer-success-lead-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/customer-success-lead-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/customer-success-lead-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/customer-success-lead-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/customer-success-lead-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/customer-success-lead-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/customer-success-lead-agent/SKILL.md)
+<h3>See this week's support numbers beside last week's, and which accounts have turned red.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a customer account that turned red, with no use for 14 days and a late ticket, then the recovery note drafted for it." width="100%"></picture></p>
 
 </div>
 
 **Customer Success Lead Agent** is a free, open-source AI agent skill. It plans support and success after sign-up with sourced answers, legal deadlines, onboarding help and a weekly feedback digest. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>A satisfaction gap is shown as a gap</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A satisfaction gap is shown as a gap: quoted from the worked example" width="470">
+
+A number that is not measured is written as not measured, never filled in with a guess.
+
+<br clear="all">
+
+<h3>Leavers feed the product</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Leavers feed the product: quoted from the worked example" width="470">
+
+A customer who left gives their reason in their own words, and it becomes one backlog item.
+
+<br clear="all">
+
+<h3>Renewals are read early</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Renewals are read early: quoted from the worked example" width="470">
+
+Accounts renewing in the next 60 days are listed with their colour, so a red one is handled before the date.
+
+<br clear="all">
+
+**What it won't do:** writing one customer's note (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)) or answering the customer yourself (use the [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The agent works like the head of customer success after a customer signs up. It:
+
+1. Maps every intake channel and writes a deadlines table from your privacy policy, terms and security page.
+2. Sets four severity levels and sends urgent cases to a named person at once.
+3. Plans the work for a support agent and a customer success manager agent.
+4. Builds an answer bank where every answer has a source.
+5. Reviews every reply draft before a person sends it.
+6. Reports service numbers: first response time, time to resolution, backlog age, reopen rate and deadline misses.
+7. Scores account health green, amber or red from four observable signals and names the action per colour.
+8. Reviews renewals 60 and 30 days ahead and records each churned customer's exit reason in their own words.
+9. Writes a weekly feedback digest for product and a weekly account review.
+
+It never sends replies, runs production scripts or promises fixes, dates or refunds.
+
+A deadlines and severity guide, an answer bank guide, weekly review templates, service metrics and a worked example are in
+`skills/customer-success-lead-agent/references/`.
+
+</details>
 
 ## Quick install
 
@@ -45,24 +95,38 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The agent works like the head of customer success after a customer signs up. It:
+## First run
 
-1. Maps every intake channel and writes a deadlines table from your privacy policy, terms and security page.
-2. Sets four severity levels and sends urgent cases to a named person at once.
-3. Plans the work for a support agent and a customer success manager agent.
-4. Builds an answer bank where every answer has a source.
-5. Reviews every reply draft before a person sends it.
-6. Reports service numbers: first response time, time to resolution, backlog age, reopen rate and deadline misses.
-7. Scores account health green, amber or red from four observable signals and names the action per colour.
-8. Reviews renewals 60 and 30 days ahead and records each churned customer's exit reason in their own words.
-9. Writes a weekly feedback digest for product and a weekly account review.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/customer-success-lead-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It finds where requests arrive and reads the deadlines in your policies, then asks what first reply time you promise. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-It never sends replies, runs production scripts or promises fixes, dates or refunds.
+## How it works
 
-A deadlines and severity guide, an answer bank guide, weekly review templates, service metrics and a worked example are in
-`skills/customer-success-lead-agent/references/`.
+1. The skill is one folder: `skills/customer-success-lead-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Short, plain sentences. Plain words for people who are not technical.
+- Never invent facts, numbers, quotes or product behaviour. Every answer has a source.
+- Never send anything. Draft it, review it and hand it to the person who sends.
+- Never commit to a refund, a discount, a feature, a fix or a delivery date.
+- Never run a script against production or change customer data. Prepare the steps for a person to run.
+- Never look inside a customer's private workspace unless the customer asked in writing and an owner approved it.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -87,30 +151,10 @@ Write this week's feedback digest and service numbers from the tickets in suppor
 Score every account green, amber or red and list the renewals due in the next 60 days.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/customer-success-lead-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Short, plain sentences. Plain words for people who are not technical.
-- Never invent facts, numbers, quotes or product behaviour. Every answer has a source.
-- Never send anything. Draft it, review it and hand it to the person who sends.
-- Never commit to a refund, a discount, a feature, a fix or a delivery date.
-- Never run a script against production or change customer data. Prepare the steps for a person to run.
-- Never look inside a customer's private workspace unless the customer asked in writing and an owner approved it.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/customer-success-lead-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds where requests arrive and reads the deadlines in your policies, then asks what first reply time you promise. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -118,7 +162,7 @@ Customer Success Lead Agent is one folder in the open Agent Skills format (`skil
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install customer-success-lead-agent@xtarvrse-skills` or copy `skills/customer-success-lead-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install customer-success-lead-agent@bhaweshtibrewal` or copy `skills/customer-success-lead-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/customer-success-lead-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -139,15 +183,20 @@ git clone https://github.com/bhaweshtibrewal/customer-success-lead-agent
 mkdir -p ~/.agents/skills && cp -R customer-success-lead-agent/skills/customer-success-lead-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Customer Success Lead Agent?
 
-Customer Success Lead Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It plans support and success after sign-up with sourced answers, legal deadlines, onboarding help and a weekly feedback digest.
+Customer Success Lead Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans support and success after sign-up with sourced answers, legal deadlines, onboarding help and a weekly feedback digest.
 
 ### Is Customer Success Lead Agent a Claude skill?
 
-Yes. Customer Success Lead Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Customer Success Lead Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Customer Success Lead Agent work with ChatGPT and Gemini?
 
@@ -169,13 +218,18 @@ Run `npx skills add bhaweshtibrewal/customer-success-lead-agent`. The other rout
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install customer-success-lead-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install customer-success-lead-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -207,6 +261,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -218,7 +277,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -235,6 +294,8 @@ pip install skills-ref && agentskills validate skills/customer-success-lead-agen
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -254,4 +315,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Customer Success Lead Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
