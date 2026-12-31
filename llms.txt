@@ -1,6 +1,6 @@
 # Customer Success Lead Agent
 
-> Customer Success Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It counts what is due when in a support queue, from the law's own clocks and your working hours, says which reply time you can promise and keeps the first-week answers ready. Free under Apache-2.0.
+> Customer Success Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See what is due today, which law sets the date and which reply time you can promise. A script counts working hours, business days and months from the arrival, across weekends and holidays, with the law and its source on each line. Free under Apache-2.0.
 
 Customer Success Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/customer-success-lead-agent. Apache-2.0. See NOTICE.
