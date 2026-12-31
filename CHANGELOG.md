@@ -2,6 +2,12 @@
 
 All notable changes to Customer success lead are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- Fixed: a deletion request from the UK or India had no date. `clocks.csv` has rows for both now, read on official pages on 31 December 2026: data requests and data leaks for both and cancelled online orders for the UK. The pages of the ICO and of legislation.gov.uk did not open for us, so the UK rows rest on gov.uk.
+- The 90 days for data requests in India may not bind you yet: the 18 months to get ready began on 14 November 2025. The 6 hours for a leak count only when `where` says india.
+- Changed: for another place the line says that it is not in the table and that no legal date was counted. "United Kingdom", "GB" and "USA" are understood.
+
 ## v0.6.0
 
 - Changed: this agent now owns the clocks of the support queue. Which customer to write to, account health, trials and renewals belong to the Customer Success Manager Agent, which did the same job with other colours. `health.py`, its sample and the six account notes are gone from here.

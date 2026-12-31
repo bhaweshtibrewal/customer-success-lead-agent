@@ -17,7 +17,15 @@ General information, read on 31 December 2026. A lawyer says which laws bind you
 | "Your copyright claim against me is wrong" | copyright-counter-notice | Back between business day 10 and 14 ([Copyright Office](https://www.copyright.gov/512/)). The first notice has no number of days: "expeditiously" | yes |
 | "I found a hole and somebody uses it" | exploited-hole | Does the Cyber Resilience Act cover your product? 24 and 72 hours ([Commission](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)) | yes |
 
-**Not in the list:** the UK, India, Canada, Brazil and every other place, court and police orders, tax papers and what you signed
+**The UK and India.** For the UK the list has a data request (one month at most, [gov.uk](https://www.gov.uk/respond-data-protection-request)),
+a data leak (72 hours to the ICO, [gov.uk](https://www.gov.uk/government/publications/model-action-plan-for-responding-to-significant-data-breaches/model-action-plan-for-responding-to-significant-data-breaches-html)) and a cancelled online order (14 days,
+[gov.uk](https://www.gov.uk/accepting-returns-and-giving-refunds)). We read these on gov.uk: the pages of the ICO and of legislation.gov.uk did not open for us. For
+India it has a data request (90 days, [Press Information Bureau](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655); the 18 months to get ready began on 14 November
+2025) and a data leak (6 hours to CERT-In when your company or servers are in India, [Directions of 2022](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf)).
+The 6 hours count only when `where` says india. With a blank place the line names them. Complaints to a platform in India are not in
+the list: we found no current official text to read.
+
+**Not in the list:** Canada, Australia, Brazil and every other place, court and police orders, tax papers and what you signed
 yourself (a service level, a data processing agreement: these often say 24 or 48 hours). Read your own privacy page, terms
 and contracts. Add a row for each with its source. The script prints NO LAW when a row names a place it has no clock for.
 

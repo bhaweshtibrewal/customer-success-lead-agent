@@ -131,3 +131,23 @@ def test_a_clock_in_hours_never_moves_to_a_day_before():
 def test_a_ticket_from_the_future_is_not_read():
     rc, out = run(HEAD + "A,question,,2026-11-02T08:00,,\nB,question,,2026-11-05T08:00,,\n")
     assert rc == 1 and "NOT READ  B: it arrives after --now" in out and "1 open" in out
+
+
+def test_uk_and_india_have_clocks_and_another_place_is_said_plainly():
+    """A blind reader of 2026-12-31: a deletion request from the UK only got "look it up"."""
+    for name in ("uk", "UK", "GB", "United Kingdom"):
+        out = run(HEAD + f"A,data-request,{name},2026-10-28T10:00,2026-10-28T11:00,\n")[1]
+        assert "done by Fri 27 Nov 18:00 (Sat 28 Nov is a day off)" in out and "gov.uk" in out and "NO LAW" not in out, out
+    out = run(HEAD + "A,data-request,India,2026-10-28T10:00,2026-10-28T11:00,\n")[1]
+    assert "done by Tue 26 Jan" in out and "may not bind you yet" in out and "NO LAW" not in out, out
+    out = run(HEAD + "A,data-leak,india,2026-11-02T08:00,,\n")[1]
+    assert "Mon 2 Nov 14:00" in out and "CERT-In" in out, out
+    out = run(HEAD + "A,data-request,Brazil,2026-10-28T10:00,,\n")[1]
+    assert 'NO LAW A: "brazil" is not in clocks.csv, so no legal date was counted' in out, out
+    out = run(HEAD + "A,intimate-image,india,2026-10-28T10:00,,\n")[1]
+    assert 'NO LAW A: clocks.csv has no legal clock for intimate-image in "india", so no legal date was counted' in out, out
+
+
+def test_a_place_far_away_does_not_shorten_a_blank_one():
+    out = run(HEAD + "A,data-leak,,2026-11-02T08:00,,\n")[1]
+    assert "GDPR Art. 33" in out and "CERT-In" in out, out

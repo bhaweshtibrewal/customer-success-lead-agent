@@ -7,7 +7,8 @@ usage: due.py tickets.csv --now "2026-11-02T09:00" [--hours 9-18] [--week mon-fr
 tickets.csv  id, kind, received (from the message, not when you read it). Optional: where, first_reply, solved.
              Times like 2026-11-02T14:30, a space for the T is fine. Times with an offset (Z or +02:00) need --zone.
 kind         a kind from clocks.csv (data-request, card-dispute, urgent ...), or question, blocked, bug, feedback
-where        eu, us or california, where the person lives. Blank: the shortest clock counts and the line says so
+where        eu, uk, us, california or india, where the person lives. Blank: the shortest clock counts and the line says so.
+             Another place: the script says NO LAW, not that there is none
 clocks.csv   your own promises and the legal clocks, each with its source. Change it to your own pages
 
 It counts from the arrival, in working hours for your promises and in the law's own units for the law.
@@ -32,6 +33,9 @@ NAMES = {"id": ("id", "ticket id", "ticket", "number", "conversation id"), "kind
          "first_reply": ("first reply", "first reply at", "first response at", "first responded at"), "solved": ("solved", "solved at", "closed at", "resolved at")}
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 NO_REPLY = {"unsubscribe", "do-not-sell", "card-dispute"}  # something to do, nobody waits for a letter
+PLACES = {"gb": "uk", "united kingdom": "uk", "great britain": "uk", "england": "uk", "scotland": "uk", "wales": "uk", "northern ireland": "uk", "in": "india",
+          "usa": "us", "united states": "us", "european union": "eu"}
+NAMED_ONLY = {("data-leak", "india")}  # hangs on where your company is, not on the person: a blank place does not start it, the line names it
 ENOUGH = 20  # under this many replies a promise is a guess
 
 
@@ -171,7 +175,7 @@ def load_tickets(path, zone, kinds, now):
         except ValueError as e:
             bad.append(f"{name}: {e}")
             continue
-        t.update(name=name, kind=t["kind"].lower().replace(" ", "-"), where=t["where"].lower())
+        t.update(name=name, kind=t["kind"].lower().replace(" ", "-"), where=PLACES.get(t["where"].lower(), t["where"].lower()))
         t["known"] = t["kind"] in kinds | PLAIN
         good.append(t)
     return good, bad
@@ -183,7 +187,7 @@ def dues(t, clocks, week):
     for c in clocks:
         if c["kind"] not in ("any", t["kind"]) or (c["where"] and t["where"] and c["where"] != t["where"]):
             continue
-        if c["kind"] == "any" and t["kind"] in NO_REPLY:
+        if c["kind"] == "any" and t["kind"] in NO_REPLY or not t["where"] and (c["kind"], c["where"]) in NAMED_ONLY:
             continue
         if t["solved"] or (c["stage"] == "first reply" and t["first_reply"]):
             continue
@@ -288,6 +292,9 @@ def main(argv=None):
             state = "LATE" if end < now else "NOW" if c["unit"] == "hours" else "TODAY" if by.date() <= now.date() else "SOON" if by - now <= dt.timedelta(days=7) else "LATER"
             late += state == "LATE"
             unsure = " Where do they live? This is the shortest clock." if c["where"] and not t["where"] else ""
+            for o in clocks if unsure else ():
+                if (o["kind"], o["where"]) in NAMED_ONLY and o["kind"] == t["kind"]:
+                    unsure += f" Shorter: {o['amount']:g} {o['unit']} in {o['where'].title()} [{o['rule']}]."
             moved = f" ({say(end)} is a day off)" if by.date() != end.date() else ""
             lines.append((by, f"{state:<6} {t['name']}  {t['kind'] or 'no kind'}, {stage} by {say(by)}{moved}: {c['what']}. [{c['rule']}]{unsure}"))
     lines.sort(key=lambda x: (not x[1].startswith("NOW"), x[0]))
@@ -301,7 +308,8 @@ def main(argv=None):
             print(f"SORT   {t['name']}: kind \"{t['kind']}\" has no clock here. Read it again before you trust this list")
         legal = {c["where"] for c in clocks if c["kind"] == t["kind"] and c["source"]}
         if t["known"] and not t["solved"] and t["where"] and legal and not legal & {"", t["where"]}:
-            print(f"NO LAW {t['name']}: clocks.csv has no legal clock for {t['kind']} in \"{t['where']}\". Look it up, there may be one")
+            what = f"clocks.csv has no legal clock for {t['kind']} in \"{t['where']}\"" if t["where"] in {c["where"] for c in clocks} else f"\"{t['where']}\" is not in clocks.csv"
+            print(f"NO LAW {t['name']}: {what}, so no legal date was counted. Look it up, there may be one")
     for b in bad:
         print(f"NOT READ  {b}")
     promise(tickets, week)

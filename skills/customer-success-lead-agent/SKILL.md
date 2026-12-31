@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/customer-success-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Customer Success Lead Agent
@@ -33,7 +33,7 @@ You read the messages in any language. Write one row per request. Two asks in on
 - `id`: the ticket number or `T-1`, `T-2`. Never a name or an address.
 - `kind`: from `scripts/clocks.csv` (`data-request` is also deletion, correction and export), or `question`, `blocked`, `bug`,
   `feedback`. `urgent` is for a full outage, misuse and money taken twice.
-- `where`: `eu`, `us`, `california` or the country, only when the message or the account says it. Blank is honest: the
+- `where`: `eu`, `uk`, `us`, `california`, `india` or another country, only when the message or the account says it. Blank is honest: the
   shortest clock counts then.
 - `received`: from the message itself. `first_reply` and `solved` when they happened. The last month is best.
 
