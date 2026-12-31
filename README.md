@@ -22,6 +22,11 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+**What it won't do:** picking the customer to write to, account health or renewals (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)) or answering the customer yourself (use the [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
 **What is due today, and says who?** Point it at your inbox. It writes one row per request and runs one file:
 
 ```text
@@ -41,11 +46,6 @@ PROMISE  22 first replies. Half came within 1.0 working hours (5.3 hours on the 
 Shortened. It counts from the arrival, across weekends, holidays and short months. Each legal clock in `clocks.csv` has its
 source and the day it was read. It does not know which law binds you, and it says when it has no clock for a place. Run it
 inside `skills/customer-success-lead-agent/`.
-
-**What it won't do:** picking the customer to write to, account health or renewals (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)) or answering the customer yourself (use the [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent)).
-
-<details>
-<summary><b>Everything it does, in full</b></summary>
 
 The agent keeps the clocks of a support queue for a founder who does support alone. It:
 
