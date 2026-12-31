@@ -2,6 +2,12 @@
 
 All notable changes to Customer success lead are listed here. Versions follow semantic versioning.
 
+## v0.6.2
+
+- The page has a new title: "Customer Success Lead: make support promises you can keep". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.1
 
 - Fixed: a deletion request from the UK or India had no date. `clocks.csv` has rows for both now, read on official pages on 31 December 2026: data requests and data leaks for both and cancelled online orders for the UK. The pages of the ICO and of legislation.gov.uk did not open for us, so the UK rows rest on gov.uk.
