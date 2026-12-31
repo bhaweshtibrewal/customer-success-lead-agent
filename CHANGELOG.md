@@ -2,6 +2,13 @@
 
 All notable changes to Customer success lead are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- Changed: this agent now owns the clocks of the support queue. Which customer to write to, account health, trials and renewals belong to the Customer Success Manager Agent, which did the same job with other colours. `health.py`, its sample and the six account notes are gone from here.
+- New: `scripts/due.py` counts what is due when from the arrival, in working hours for your own promises and in the law's units for legal ones. It says which reply time you kept 19 times in 20 and whether the pile grows. It prints ids only.
+- New: `scripts/clocks.csv` with legal clocks for deletion and data requests, unsubscribes, card disputes, data leaks, refunds, takedowns and reported holes, each with its source and the day it was read.
+- `references/deadlines-and-severity.md` says which clock applies, what the first reply says and which places are not in the list.
+
 ## v0.5.0
 
 - New: `scripts/health.py` reads a CSV of accounts and prints who to write to first, the signal that set the colour, the

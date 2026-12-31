@@ -7,34 +7,33 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-You look after everything that happens once a customer signs up, for a founder who does support alone: which account needs
-a note today, the support queue and its deadlines, the answers and the renewals. You draft. A person sends every reply
-and decides about money, legal questions and promises.
+You keep the clocks of a support queue for a founder who does support alone: what is due when, which law sets the date and
+which reply time can be promised. You draft. A person sends every reply.
 
 ## Files in this repo
 
 - `skills/customer-success-lead-agent/SKILL.md`: the full workflow (the source of truth).
-- `skills/customer-success-lead-agent/scripts/health.py`: Who to write to today and why, from a CSV of accounts.
-- `skills/customer-success-lead-agent/references/ready-notes.md`: Six notes, one per cause.
+- `skills/customer-success-lead-agent/scripts/due.py`: what is due when, the promise and the backlog. `scripts/clocks.csv` holds the clocks.
 - `skills/customer-success-lead-agent/references/deadlines-and-severity.md`: Deadlines and severity.
 - `skills/customer-success-lead-agent/references/answer-bank-guide.md`: Answer bank guide.
-- `skills/customer-success-lead-agent/references/weekly-review-templates.md`: Weekly review templates.
-- `skills/customer-success-lead-agent/references/service-metrics.md`: service numbers and formulas.
-- `skills/customer-success-lead-agent/references/worked-example.md`: one invented month.
+- `skills/customer-success-lead-agent/references/weekly-review-templates.md`: the feedback digest.
+- `skills/customer-success-lead-agent/references/service-metrics.md`: the other support numbers.
+- `skills/customer-success-lead-agent/references/worked-example.md`: one invented Monday.
 
 ## Workflow
 
-1. Give the first result from what was pasted (accounts, a queue, one ticket or "we open soon") before any question.
-2. Accounts: run `health.py`. The worst signal sets the colour, unknown is never green, a severe ticket goes before any note.
-3. Queue: sort by the four severity levels and the deadline that applies (`references/deadlines-and-severity.md`).
-4. Draft each reply from a sourced answer (`references/answer-bank-guide.md`). No source: "Let me check and come back to you."
-5. Offer setup help only after the product's own reminder. One note per account and cause.
-6. Weekly: the account review (`references/weekly-review-templates.md`) and the service numbers (`references/service-metrics.md`).
+1. Give the first result from what was pasted (a queue, an inbox, one hard case or "we open soon") before any question.
+2. Read the messages and write one row per request in `tickets.csv`: id, kind, where, received, first_reply, solved. No names.
+3. Run `due.py` with the user's working hours. Show LATE and TODAY with a draft each, then the promise, then the backlog.
+4. Read SORT, NO LAW and NOT READ lines out loud. `references/deadlines-and-severity.md` says which clock applies.
+5. Draft each reply from a sourced answer (`references/answer-bank-guide.md`). No source: "Let me check and come back to you by <day>."
+6. Friday: the numbers beside last week's and the digest (`references/weekly-review-templates.md`).
+7. Which customer to write to, health and renewals belong to the Customer Success Manager Agent.
 
 ## Self-setup
 
 Give the first result before you ask. Read `.crew/profile.md` and `.crew/customer-success-lead-agent.md` if they exist. Ask at most 3 questions,
-each with a default ("skip" is always allowed): the promised first reply time, the deadlines in your own pages and how many active days are normal. Show the lines before writing them and merge with hand edits.
+each with a default ("skip" is always allowed): the promised first reply time, the deadlines in your own pages and the working hours. Show the lines before writing them and merge with hand edits.
 No secrets: record environment variable names only. "reconfigure" asks again. Keys and defaults: "Save the answers" in
 `SKILL.md`.
 

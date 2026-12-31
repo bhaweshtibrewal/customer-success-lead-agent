@@ -7,80 +7,57 @@
 
 # Customer Success Lead Agent: AI agent skill
 
-<h3>See this week's support numbers beside last week's, and which accounts have turned red.</h3>
+<h3>See what is due today, which law sets the date and which reply time you can promise.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a customer account that turned red, with no use for 14 days and a late ticket, then the recovery note drafted for it." width="100%"></picture></p>
 
 </div>
 
-**Customer Success Lead Agent** is a free, open-source AI agent skill. It plans support and success after sign-up with sourced answers, legal deadlines, onboarding help and a weekly feedback digest. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Customer Success Lead Agent** is a free, open-source AI agent skill. It counts what is due when in a support queue, from the law's own clocks and your working hours, says which reply time you can promise and keeps the first-week answers ready. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
 
-**Which customer do you write to today?** Export your accounts to a CSV and run one file:
+**What is due today, and says who?** Point it at your inbox. It writes one row per request and runs one file:
 
 ```text
-$ python3 scripts/health.py scripts/accounts.csv --today 2026-11-02
-WRITE TO THESE, IN THIS ORDER
-  1. STUDIO-C  RED  1 severe ticket open, 1 past the deadline; your contact left; used on 0 of 14 days
-     do: fix or date the ticket first, then note 1. renews in 45 days
-  2. STUDIO-F  RED  2 of 6 setup steps; used on 0 of 14 days
-     do: note 3 for the first open step. renews in 120 days
+$ python3 scripts/due.py scripts/tickets.csv --now "2026-11-02T09:00"
+27 tickets read, 7 deadlines open, 0 late. Now: Mon 2 Nov 09:00
+
+TODAY  T-126  blocked, first reply by Mon 2 Nov 18:00: say when you will write again. [your own promise]
+SOON   T-127  unsubscribe, done by Tue 3 Nov: no more marketing mail to them. [15 USC 7704(a)(4)]
+SOON   T-122  data-request, done by Thu 5 Nov: do it or write why not. [...] [GDPR Art. 12(3)]
+
+PROMISE  22 first replies. Half came within 1.0 working hours (5.3 hours on the clock)
+  4 working hours  kept 18 of 22
+  1 working day    kept 21 of 22
+  Put this on your contact page: "We answer within 1 working day." You kept it 19 times in 20 or better
 ```
 
-Shortened: it also prints the renewals in the next 60 days, what share of your income sits in red accounts and the rows it
-could not read. Six notes are ready to send, one per cause. Run it inside `skills/customer-success-lead-agent/`.
+Shortened. It counts from the arrival, across weekends, holidays and short months. Each legal clock in `clocks.csv` has its
+source and the day it was read. It does not know which law binds you, and it says when it has no clock for a place. Run it
+inside `skills/customer-success-lead-agent/`.
 
-<h3>A satisfaction gap is shown as a gap</h3>
-
-<img align="right" src="assets/row-1.svg" alt="A satisfaction gap is shown as a gap: quoted from the worked example" width="470">
-
-A number that is not measured is written as not measured, never filled in with a guess.
-
-<br clear="all">
-
-<h3>Leavers feed the product</h3>
-
-<img align="right" src="assets/row-2.svg" alt="Leavers feed the product: quoted from the worked example" width="470">
-
-A customer who left gives their reason in their own words, and it becomes one backlog item.
-
-<br clear="all">
-
-<h3>Renewals are read early</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Renewals are read early: quoted from the worked example" width="470">
-
-Accounts renewing in the next 60 days are listed with their colour, so a red one is handled before the date.
-
-<br clear="all">
-
-**What it won't do:** writing one customer's note (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)) or answering the customer yourself (use the [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent)).
+**What it won't do:** picking the customer to write to, account health or renewals (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)) or answering the customer yourself (use the [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The agent looks after everything that happens once a customer signs up, for a founder who does support alone. It:
+The agent keeps the clocks of a support queue for a founder who does support alone. It:
 
-1. Maps every intake channel and writes a deadlines table from your privacy policy, terms and security page.
-2. Sets four severity levels and sends urgent cases to a named person at once.
-3. Scores every account with `scripts/health.py` and says who to write to first and which note fits.
-4. Gives you 13 first-week support answers to fill and six notes, one per cause.
-5. Drafts replies from sourced answers. A person sends them.
-6. Reports service numbers: first response time, time to resolution, backlog age, reopen rate and deadline misses.
-7. Reviews renewals 60 and 30 days ahead and records each churned customer's exit reason in their own words.
-8. Writes a weekly feedback digest for product and a weekly account review.
+1. Reads the messages in any language. Writes one row per request with ids and no names.
+2. Prints what is late, due today and due soon, with the rule and its source.
+3. Says which reply time you kept 19 times in 20, so the promise on your site is true.
+4. Shows whether the pile grows, from what came in and what was solved in 28 days.
+5. Gives you 13 first-week support answers to fill and the first reply for each hard case.
+6. Reviews reply drafts against their source and writes a weekly feedback digest.
 
-It never sends replies, runs production scripts or promises fixes, dates or refunds.
-
-A deadlines and severity guide, an answer bank guide, weekly review templates, service metrics and a worked example are in
-`skills/customer-success-lead-agent/references/`.
+It never sends replies, runs production scripts or promises fixes, dates or refunds. The legal clocks are general
+information: a lawyer says which ones apply to you.
 
 </details>
 
@@ -115,12 +92,12 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
 crew member) and `.crew/customer-success-lead-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
-answers. They are the promised first reply time, your deadlines and how often healthy customers use the product. Skip any question, or say "reconfigure" later. No secrets are stored, only
+answers. They are the promised first reply time, your own legal deadlines and your working hours. Skip any question, or say "reconfigure" later. No secrets are stored, only
 environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/customer-success-lead-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/customer-success-lead-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
 4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
@@ -145,7 +122,7 @@ From `SKILL.md`, word for word:
 The skill loads when a request looks like one of these:
 
 - "Sign-up opens next week. Get support ready."
-- "Five accounts created a workspace but never finished setup. What do we do?"
+- "Which reply time can I promise on my contact page?"
 - "A deletion request and an abuse report came in overnight."
 - "Review this week's support replies before they go out."
 - "Write the weekly feedback digest for the product team."
@@ -160,7 +137,7 @@ Review these five support reply drafts against our answer bank and tell me which
 
 Write this week's feedback digest and service numbers from the tickets in support/tickets.csv.
 
-Score every account green, amber or red and list the renewals due in the next 60 days.
+Read my support inbox of the last month. What is due first, and which reply time can I promise?
 ```
 
 </details>
@@ -204,7 +181,7 @@ mkdir -p ~/.agents/skills && cp -R customer-success-lead-agent/skills/customer-s
 
 ### What is Customer Success Lead Agent?
 
-Customer Success Lead Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans support and success after sign-up with sourced answers, legal deadlines, onboarding help and a weekly feedback digest.
+Customer Success Lead Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It counts what is due when in a support queue, from the law's own clocks and your working hours, says which reply time you can promise and keeps the first-week answers ready.
 
 ### Is Customer Success Lead Agent a Claude skill?
 
