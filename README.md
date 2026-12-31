@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Customer Success Lead Agent: Plan support and success after sign-up with sourced answers. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Customer Success Lead Agent: See what is due today, which law sets the date and which reply time you can promise. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Customer Success Lead Agent: AI agent skill
@@ -15,6 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of due.py: six deadlines in order, each with the promise or the law behind it, then how often each reply time was kept." width="100%"></picture></p>
 
 </div>
 
@@ -22,7 +23,31 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**What it won't do:** picking the customer to write to, account health or renewals (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)) or answering the customer yourself (use the [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent)).
+<h3>Promise what you can keep</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Promise what you can keep: quoted from the worked example" width="470">
+
+It counts how often you kept each reply time before you put one on the contact page.
+
+<br clear="all">
+
+<h3>What fell off the list</h3>
+
+<img align="right" src="assets/row-2.svg" alt="What fell off the list: quoted from the worked example" width="470">
+
+A friendly first answer does not stop the clock of a request that is still open.
+
+<br clear="all">
+
+<h3>A draft for each one due today</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A draft for each one due today: quoted from the worked example" width="470">
+
+It writes the reply with a time in it. You change what you like and send it yourself.
+
+<br clear="all">
+
+**What it won't do:** which customer to write to, account health, trials or renewals (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)) or answering the customer yourself (use the [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -58,6 +83,20 @@ The agent keeps the clocks of a support queue for a founder who does support alo
 
 It never sends replies, runs production scripts or promises fixes, dates or refunds. The legal clocks are general
 information: a lawyer says which ones apply to you.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/customer-success-lead-agent
+cd customer-success-lead-agent/skills/customer-success-lead-agent
+python3 scripts/due.py scripts/tickets.csv --now "2026-11-02T09:00" | grep -v LATER | head -14
+```
 
 </details>
 
