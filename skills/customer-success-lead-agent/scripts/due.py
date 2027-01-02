@@ -35,6 +35,7 @@ DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 NO_REPLY = {"unsubscribe", "do-not-sell", "card-dispute"}  # something to do, nobody waits for a letter
 PLACES = {"gb": "uk", "united kingdom": "uk", "great britain": "uk", "england": "uk", "scotland": "uk", "wales": "uk", "northern ireland": "uk", "in": "india",
           "usa": "us", "united states": "us", "european union": "eu"}
+INSIDE = {"california": "us"}  # a clock for the whole country counts there too
 NAMED_ONLY = {("data-leak", "india")}  # hangs on where your company is, not on the person: a blank place does not start it, the line names it
 ENOUGH = 20  # under this many replies a promise is a guess
 
@@ -172,6 +173,8 @@ def load_tickets(path, zone, kinds, now):
                 t[f], t[f + "_timed"] = when(t[f], zone) if t[f] else (None, False)
                 if t[f] and (t[f] if t[f + "_timed"] else night(t[f].date())) < t["at"]:
                     raise ValueError(f"{f.replace('_', ' ')} is before the arrival")
+                if t[f] and t[f] > now:
+                    raise ValueError(f"{f.replace('_', ' ')} is after --now. One of the two dates is wrong")
         except ValueError as e:
             bad.append(f"{name}: {e}")
             continue
@@ -185,7 +188,7 @@ def dues(t, clocks, week):
     """The first deadline that is still open, per stage. Without a place the shortest legal clock counts."""
     out = {}
     for c in clocks:
-        if c["kind"] not in ("any", t["kind"]) or (c["where"] and t["where"] and c["where"] != t["where"]):
+        if c["kind"] not in ("any", t["kind"]) or (c["where"] and t["where"] and c["where"] not in (t["where"], INSIDE.get(t["where"]))):
             continue
         if c["kind"] == "any" and t["kind"] in NO_REPLY or not t["where"] and (c["kind"], c["where"]) in NAMED_ONLY:
             continue
@@ -307,7 +310,7 @@ def main(argv=None):
         if not t["known"] and not t["solved"]:
             print(f"SORT   {t['name']}: kind \"{t['kind']}\" has no clock here. Read it again before you trust this list")
         legal = {c["where"] for c in clocks if c["kind"] == t["kind"] and c["source"]}
-        if t["known"] and not t["solved"] and t["where"] and legal and not legal & {"", t["where"]}:
+        if t["known"] and not t["solved"] and t["where"] and legal and not legal & {"", t["where"], INSIDE.get(t["where"])}:
             what = f"clocks.csv has no legal clock for {t['kind']} in \"{t['where']}\"" if t["where"] in {c["where"] for c in clocks} else f"\"{t['where']}\" is not in clocks.csv"
             print(f"NO LAW {t['name']}: {what}, so no legal date was counted. Look it up, there may be one")
     for b in bad:

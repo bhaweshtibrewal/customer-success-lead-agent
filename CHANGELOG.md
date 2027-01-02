@@ -2,6 +2,11 @@
 
 All notable changes to Customer success lead are listed here. Versions follow semantic versioning.
 
+## v0.6.4
+
+- A request from California now also gets the clocks for the whole US, such as 48 hours for an intimate image and 10 business days for an unsubscribe. Before, the script said there was no legal clock.
+- A row with a first reply or a solved date after `--now` is now named as not read. Before, a wrong year there closed the request without a word and its legal deadline left the list.
+
 ## v0.6.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

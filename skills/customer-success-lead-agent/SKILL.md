@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/customer-success-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.3"
+  version: "0.6.4"
 ---
 
 # Customer Success Lead Agent

@@ -151,3 +151,15 @@ def test_uk_and_india_have_clocks_and_another_place_is_said_plainly():
 def test_a_place_far_away_does_not_shorten_a_blank_one():
     out = run(HEAD + "A,data-leak,,2026-11-02T08:00,,\n")[1]
     assert "GDPR Art. 33" in out and "CERT-In" in out, out
+
+
+def test_california_keeps_the_clocks_of_the_whole_us():
+    out = run(HEAD + "A,intimate-image,california,2026-11-02T08:00,2026-11-02T08:10,\nB,unsubscribe,California,2026-10-28T10:00,,\n")[1]
+    assert "NOW    A" in out and "by Wed 4 Nov 08:00" in out and "B  unsubscribe, done by Wed 11 Nov" in out and "NO LAW" not in out, out
+    assert "NO LAW A" in run(HEAD + "A,data-request,us,2026-10-28T10:00,,\n")[1]  # the other way round does not hold
+
+
+def test_a_reply_from_the_future_does_not_close_a_deadline():
+    for cells in ("2026-10-05T11:00,2027-10-06T10:00", "2027-10-05T11:00,"):
+        rc, out = run(HEAD + f"A,data-request,eu,2026-10-05T10:00,{cells}\nB,question,,2026-11-02T08:00,,\n")
+        assert rc == 1 and "NOT READ  A: " in out and "is after --now" in out, out
