@@ -1,5 +1,5 @@
 {
-  "description": "Customer Success Lead Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It counts what is due when in a support queue, with a source for each legal clock. It says which reply time you can promise. Apache-2.0.",
+  "description": "Customer Success Lead Agent: a free, open-source AI agent skill for any AI assistant or agent. It counts what is due when in a support queue, with a source for each legal clock. It says which reply time you can promise. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/",
   "topics": [
     "customer-success",
@@ -12,16 +12,13 @@
     "retention",
     "helpdesk",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }

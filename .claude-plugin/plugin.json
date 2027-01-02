@@ -1,7 +1,7 @@
 {
   "name": "customer-success-lead-agent",
   "description": "Use when sign-up opens soon and support must be ready, when you have a support queue or inbox and want to know what is due first, which legal deadline runs on a deletion request, a data request, an unsubscribe, a card dispute or a data leak, which reply time you can promise on your site, this week's replies reviewed before they go out, a weekly feedback digest or a report of support numbers. A script counts working hours, business days and months from the arrival, across weekends and holidays, with the law and its source on each line. Works for a founder who does support alone and for a small team. Not for which customer to write to, account health, trials or renewals (use customer-success-manager-agent) or for answering the customer yourself (use customer-support-agent).",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
